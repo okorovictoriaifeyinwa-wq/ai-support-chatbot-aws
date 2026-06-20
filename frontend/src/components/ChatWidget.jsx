@@ -1,10 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { api } from "../api/client";
+
+function generateId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  // crypto.randomUUID() only works in secure contexts (HTTPS or localhost).
+  // This fallback covers plain-HTTP deployments like a bare EC2 IP address.
+  return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+}
 
 function getSessionId() {
   let id = localStorage.getItem("chat_session_id");
   if (!id) {
-    id = crypto.randomUUID();
+    id = generateId();
     localStorage.setItem("chat_session_id", id);
   }
   return id;
