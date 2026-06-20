@@ -1,0 +1,70 @@
+:root {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Chat widget - light, approachable */
+  --chat-bg: #ffffff;
+  --chat-surface: #f4f6fa;
+  --chat-border: #e2e8f0;
+  --chat-text: #1e293b;
+  --chat-text-muted: #64748b;
+  --chat-accent: #0f9d86;
+  --chat-accent-dark: #0b7563;
+  --chat-bubble-user: #0f9d86;
+  --chat-bubble-bot: #f1f5f9;
+
+  /* Admin dashboard - dark, operational */
+  --admin-bg: #0b1220;
+  --admin-surface: #131c2e;
+  --admin-surface-2: #1b2740;
+  --admin-border: #283750;
+  --admin-text: #e7ecf5;
+  --admin-text-muted: #93a0bc;
+  --admin-accent: #29c7a8;
+
+  /* Shared escalation motif - the human handoff signal */
+  --escalate: #e2725b;
+  --escalate-bg: #fdf0ec;
+  --escalate-bg-dark: #2c1c17;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+.escalate-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--escalate);
+  margin-right: 6px;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.85); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escalate-dot { animation: none; }
+}
